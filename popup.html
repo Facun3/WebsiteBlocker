@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Website Blocker</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 10px;
+    }
+    input {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h2>Website Blocker</h2>
+  <input type="text" id="site" placeholder="Ingresa el sitio web a bloquear (ej: facebook.com)">
+  <button id="block">Bloquear Sitio</button>
+  <hr>
+  <h3>Sitios Bloqueados:</h3>
+  <ul id="blockedSites"></ul>
+  <script src="popup.js"></script>
+</body>
+</html>
