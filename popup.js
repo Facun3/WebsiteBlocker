@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', function() {
   const siteInput = document.getElementById('site');
   const blockButton = document.getElementById('block');
   const blockedSitesList = document.getElementById('blockedSites');
+  const blockedCount = document.getElementById('blockedCount');
+  const showListToggle = document.getElementById('showListToggle');
 
   // Cargar sitios bloqueados
   updateBlockedSitesList();
@@ -22,21 +24,28 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  showListToggle.addEventListener('change', updateBlockedSitesList);
+
   function updateBlockedSitesList() {
     chrome.storage.sync.get(['blockedSites'], function(result) {
       const blockedSites = result.blockedSites || [];
-      blockedSitesList.innerHTML = '';
-      blockedSites.forEach(function(site) {
-        const li = document.createElement('li');
-        li.textContent = site;
-        const deleteButton = document.createElement('button');
-        deleteButton.textContent = 'Eliminar';
-        deleteButton.onclick = function() {
-          removeSite(site);
-        };
-        li.appendChild(deleteButton);
-        blockedSitesList.appendChild(li);
-      });
+      blockedCount.textContent = `Páginas bloqueadas: ${blockedSites.length}`;
+      if (showListToggle.checked) {
+        blockedSitesList.innerHTML = '';
+        blockedSites.forEach(function(site) {
+          const li = document.createElement('li');
+          li.textContent = site;
+          const deleteButton = document.createElement('button');
+          deleteButton.textContent = 'Eliminar';
+          deleteButton.onclick = function() {
+            removeSite(site);
+          };
+          li.appendChild(deleteButton);
+          blockedSitesList.appendChild(li);
+        });
+      } else {
+        blockedSitesList.innerHTML = '';
+      }
     });
   }
 
